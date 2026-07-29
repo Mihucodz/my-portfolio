@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shri Ganesha — Vighnaharta</title>
+<style>
+  :root{
+    --saffron:#e8871a;
+    --gold:#d4a017;
+    --gold-soft:#f0c96b;
+    --maroon:#6b1d2a;
+    --deep:#2a0f14;
+    --cream:#fdf6e8;
+    --cream-2:#f6e9d2;
+    --ink:#3a2416;
+    --muted:#7a6248;
+    --line:rgba(107,29,42,.14);
+    --card:#fffdf7;
+    --shadow:0 18px 40px -22px rgba(58,36,22,.55);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --cream:#170a0d;
+      --cream-2:#1f0e12;
+      --ink:#f3e4cd;
+      --muted:#b79a78;
+      --line:rgba(240,201,107,.18);
+      --card:#241015;
+      --shadow:0 18px 44px -20px rgba(0,0,0,.8);
+    }
+  }
+  :root[data-theme="dark"]{
+    --cream:#170a0d; --cream-2:#1f0e12; --ink:#f3e4cd; --muted:#b79a78;
+    --line:rgba(240,201,107,.18); --card:#241015;
+    --shadow:0 18px 44px -20px rgba(0,0,0,.8);
+  }
+  :root[data-theme="light"]{
+    --cream:#fdf6e8; --cream-2:#f6e9d2; --ink:#3a2416; --muted:#7a6248;
+    --line:rgba(107,29,42,.14); --card:#fffdf7;
+    --shadow:0 18px 40px -22px rgba(58,36,22,.55);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---------- decorative background ---------- */
+  .mandala{
+    position:fixed; inset:auto; pointer-events:none; opacity:.07; z-index:0;
+    animation:spin 120s linear infinite;
+  }
+  .mandala.a{top:-180px;right:-180px;width:520px}
+  .mandala.b{bottom:-220px;left:-200px;width:600px;animation-direction:reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){ .mandala{animation:none} }
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(12px);
+    background:color-mix(in srgb, var(--cream) 82%, transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:20px;padding:14px 24px;max-width:1080px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+  .brand .om{
+    width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--saffron),var(--maroon));
+    color:#fff;font-size:19px;line-height:1;padding-bottom:2px;
+    box-shadow:0 4px 14px -4px var(--saffron);
+  }
+  nav.links{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+  nav.links a{
+    color:var(--muted);text-decoration:none;font-size:.92rem;
+    letter-spacing:.06em;text-transform:uppercase;
+    border-bottom:1px solid transparent;padding-bottom:2px;transition:.25s;
+  }
+  nav.links a:hover{color:var(--saffron);border-color:var(--saffron)}
+  .theme-btn{
+    border:1px solid var(--line);background:transparent;color:var(--muted);
+    border-radius:999px;width:34px;height:34px;cursor:pointer;font-size:15px;
+  }
+  .theme-btn:hover{color:var(--saffron);border-color:var(--saffron)}
+  @media(max-width:720px){ nav.links{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;z-index:1;padding:70px 0 90px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  @media(max-width:840px){ .hero-grid{grid-template-columns:1fr;gap:32px;text-align:center} }
+
+  .eyebrow{
+    display:inline-block;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--saffron);margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(2.8rem,7vw,4.6rem);line-height:1.02;margin:0 0 6px;
+    font-weight:600;letter-spacing:-.02em;
+  }
+  .sanskrit{
+    font-size:clamp(2rem,5vw,3rem);
+    background:linear-gradient(100deg,var(--saffron),var(--gold),var(--maroon));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin:0 0 18px;
+  }
+  .lede{font-size:1.12rem;color:var(--muted);max-width:46ch;margin:0 0 28px}
+  @media(max-width:840px){ .lede{margin-inline:auto} }
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  @media(max-width:840px){ .cta{justify-content:center} }
+  .btn{
+    padding:12px 26px;border-radius:999px;text-decoration:none;font-size:.95rem;
+    letter-spacing:.04em;transition:.25s;display:inline-block;
+  }
+  .btn.primary{
+    background:linear-gradient(135deg,var(--saffron),var(--maroon));color:#fff;
+    box-shadow:0 12px 26px -12px var(--saffron);
+  }
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 18px 32px -12px var(--saffron)}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--saffron);color:var(--saffron)}
+
+  /* ---------- ganesha illustration ---------- */
+  .portrait{
+    position:relative;display:grid;place-items:center;
+  }
+  .halo{
+    position:absolute;width:min(420px,88%);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle, color-mix(in srgb,var(--gold) 35%,transparent) 0%, transparent 68%);
+    animation:pulse 6s ease-in-out infinite;
+  }
+  @keyframes pulse{50%{transform:scale(1.06);opacity:.75}}
+  .portrait svg{position:relative;width:min(400px,90%);height:auto;filter:drop-shadow(0 22px 34px rgba(107,29,42,.28))}
+
+  /* ---------- sections ---------- */
+  section{position:relative;z-index:1;padding:78px 0}
+  .sec-head{margin-bottom:44px;max-width:60ch}
+  .sec-head .kicker{
+    font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
+    display:block;margin-bottom:10px;
+  }
+  h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:0 0 12px;font-weight:600;letter-spacing:-.01em}
+  h2 .accent{color:var(--saffron)}
+  .sec-head p{color:var(--muted);margin:0}
+
+  .divider{
+    display:flex;align-items:center;gap:14px;color:var(--gold);opacity:.6;
+    justify-content:center;padding:0 0 6px;
+  }
+  .divider::before,.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+  /* ---------- symbolism cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px;transition:.3s;position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 auto 0 0;width:3px;
+    background:linear-gradient(180deg,var(--saffron),var(--gold));
+    transform:scaleY(0);transform-origin:top;transition:.35s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+  .card:hover::before{transform:scaleY(1)}
+  .card .ic{font-size:1.7rem;margin-bottom:12px;display:block}
+  .card h3{margin:0 0 4px;font-size:1.12rem;font-weight:600}
+  .card .sub{color:var(--gold);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+
+  /* ---------- forms gallery ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .tile{
+    border-radius:var(--radius);padding:28px 22px;color:#fff;position:relative;overflow:hidden;
+    min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;
+    transition:.35s;cursor:default;
+  }
+  .tile:hover{transform:translateY(-6px) scale(1.01)}
+  .tile::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.28),transparent 55%);
+  }
+  .tile > *{position:relative;z-index:1}
+  .tile .num{font-size:.72rem;letter-spacing:.24em;opacity:.75;margin-bottom:auto}
+  .tile h3{margin:0 0 4px;font-size:1.25rem;font-weight:600}
+  .tile p{margin:0;font-size:.88rem;opacity:.9;line-height:1.55}
+  .t1{background:linear-gradient(150deg,#e8871a,#b8391f)}
+  .t2{background:linear-gradient(150deg,#c9483f,#6b1d2a)}
+  .t3{background:linear-gradient(150deg,#d4a017,#8a5a10)}
+  .t4{background:linear-gradient(150deg,#2f7d6e,#12403a)}
+  .t5{background:linear-gradient(150deg,#7b4397,#3b1e57)}
+  .t6{background:linear-gradient(150deg,#3a6ea5,#1a3358)}
+
+  /* ---------- names ---------- */
+  .names{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:.92rem;
+    background:var(--card);transition:.25s;cursor:default;
+  }
+  .chip span{color:var(--muted);font-size:.82rem}
+  .chip:hover{border-color:var(--saffron);color:var(--saffron);transform:translateY(-2px)}
+  .chip:hover span{color:var(--gold)}
+
+  /* ---------- mantra ---------- */
+  .mantra{
+    background:linear-gradient(150deg,var(--maroon),var(--deep));
+    border-radius:26px;padding:56px 40px;text-align:center;color:var(--cream-2);
+    position:relative;overflow:hidden;
+  }
+  .mantra::before{
+    content:"ॐ";position:absolute;font-size:22rem;opacity:.05;top:50%;left:50%;
+    transform:translate(-50%,-52%);line-height:1;color:var(--gold-soft);
+  }
+  .mantra > *{position:relative}
+  .mantra .verse{
+    font-size:clamp(1.25rem,3.2vw,1.9rem);line-height:1.75;color:var(--gold-soft);
+    margin:0 0 22px;font-style:italic;
+  }
+  .mantra .trans{color:rgba(253,246,232,.72);max-width:60ch;margin:0 auto;font-size:1rem}
+  .mantra .attrib{margin-top:26px;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative;padding-left:34px}
+  .timeline::before{
+    content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(180deg,var(--saffron),var(--gold),transparent);
+  }
+  .tl-item{position:relative;padding-bottom:34px}
+  .tl-item::before{
+    content:"";position:absolute;left:-32px;top:9px;width:12px;height:12px;border-radius:50%;
+    background:var(--saffron);box-shadow:0 0 0 4px color-mix(in srgb,var(--saffron) 22%,transparent);
+  }
+  .tl-item h3{margin:0 0 4px;font-size:1.1rem;font-weight:600}
+  .tl-item .day{color:var(--gold);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+  .tl-item p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;text-align:center}
+  .stat{padding:26px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+  .stat .big{
+    font-size:2.4rem;font-weight:700;line-height:1;
+    background:linear-gradient(120deg,var(--saffron),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .stat .lbl{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--line);padding:44px 0 34px;text-align:center;
+    color:var(--muted);font-size:.9rem;position:relative;z-index:1;
+  }
+  footer .big{font-size:1.4rem;color:var(--saffron);margin-bottom:8px}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} }
+</style>
+</head>
+<body>
+
+<!-- decorative mandalas -->
+<svg class="mandala a" viewBox="0 0 200 200" aria-hidden="true">
+  <g fill="none" stroke="#e8871a" stroke-width="1">
+    <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="48"/><circle cx="100" cy="100" r="24"/>
+    <g id="pet-a">
+      <path d="M100 4 C118 34 118 62 100 96 C82 62 82 34 100 4Z"/>
+    </g>
+    <use href="#pet-a" transform="rotate(30 100 100)"/><use href="#pet-a" transform="rotate(60 100 100)"/>
+    <use href="#pet-a" transform="rotate(90 100 100)"/><use href="#pet-a" transform="rotate(120 100 100)"/>
+    <use href="#pet-a" transform="rotate(150 100 100)"/><use href="#pet-a" transform="rotate(180 100 100)"/>
+    <use href="#pet-a" transform="rotate(210 100 100)"/><use href="#pet-a" transform="rotate(240 100 100)"/>
+    <use href="#pet-a" transform="rotate(270 100 100)"/><use href="#pet-a" transform="rotate(300 100 100)"/>
+    <use href="#pet-a" transform="rotate(330 100 100)"/>
+  </g>
+</svg>
+<svg class="mandala b" viewBox="0 0 200 200" aria-hidden="true">
+  <g fill="none" stroke="#d4a017" stroke-width="1">
+    <circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="38"/>
+    <g id="pet-b"><ellipse cx="100" cy="52" rx="14" ry="44"/></g>
+    <use href="#pet-b" transform="rotate(22.5 100 100)"/><use href="#pet-b" transform="rotate(45 100 100)"/>
+    <use href="#pet-b" transform="rotate(67.5 100 100)"/><use href="#pet-b" transform="rotate(90 100 100)"/>
+    <use href="#pet-b" transform="rotate(112.5 100 100)"/><use href="#pet-b" transform="rotate(135 100 100)"/>
+    <use href="#pet-b" transform="rotate(157.5 100 100)"/><use href="#pet-b" transform="rotate(180 100 100)"/>
+    <use href="#pet-b" transform="rotate(202.5 100 100)"/><use href="#pet-b" transform="rotate(225 100 100)"/>
+    <use href="#pet-b" transform="rotate(247.5 100 100)"/><use href="#pet-b" transform="rotate(270 100 100)"/>
+    <use href="#pet-b" transform="rotate(292.5 100 100)"/><use href="#pet-b" transform="rotate(315 100 100)"/>
+    <use href="#pet-b" transform="rotate(337.5 100 100)"/>
+  </g>
+</svg>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand"><span class="om">ॐ</span> Shri Ganesha</div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#symbolism">Symbolism</a>
+      <a href="#forms">Forms</a>
+      <a href="#names">Names</a>
+      <a href="#festival">Festival</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Vighnaharta · Remover of Obstacles</span>
+      <h1>Ganapati</h1>
+      <p class="sanskrit">श्री गणेश</p>
+      <p class="lede">
+        The elephant-headed son of Shiva and Parvati — lord of beginnings, patron of
+        letters and learning, and the first to be invoked before any undertaking.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#symbolism">Explore the Symbolism</a>
+        <a class="btn ghost" href="#names">108 Names</a>
+      </div>
+    </div>
+
+    <div class="portrait">
+      <div class="halo"></div>
+      <svg viewBox="0 0 320 380" role="img" aria-label="Stylised illustration of Lord Ganesha">
+        <defs>
+          <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f4a94c"/><stop offset="100%" stop-color="#d4721f"/>
+          </linearGradient>
+          <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#c9483f"/><stop offset="100%" stop-color="#6b1d2a"/>
+          </linearGradient>
+          <linearGradient id="crownG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f7d67a"/><stop offset="100%" stop-color="#c89412"/>
+          </linearGradient>
+        </defs>
+
+        <!-- lotus seat -->
+        <g fill="#e8879a" opacity=".9">
+          <ellipse cx="160" cy="342" rx="106" ry="20"/>
+          <path d="M54 342c14-26 40-34 52-10-18 10-34 12-52 10Z"/>
+          <path d="M266 342c-14-26-40-34-52-10 18 10 34 12 52 10Z"/>
+          <path d="M104 348c8-30 34-40 50-18-14 14-32 20-50 18Z" opacity=".8"/>
+          <path d="M216 348c-8-30-34-40-50-18 14 14 32 20 50 18Z" opacity=".8"/>
+        </g>
+        <ellipse cx="160" cy="336" rx="80" ry="13" fill="#f6b8c4" opacity=".75"/>
+
+        <!-- body / dhoti -->
+        <path d="M160 214c-52 0-88 34-94 78-2 14 8 26 22 26h144c14 0 24-12 22-26-6-44-42-78-94-78Z" fill="url(#cloth)"/>
+        <path d="M96 300h128c4 10 2 18-6 18H102c-8 0-10-8-6-18Z" fill="#d4a017" opacity=".85"/>
+
+        <!-- arms -->
+        <g fill="url(#skin)">
+          <path d="M92 236c-24 6-38 26-38 50 0 8 12 8 14 0 4-18 14-30 30-34Z"/>
+          <path d="M228 236c24 6 38 26 38 50 0 8-12 8-14 0-4-18-14-30-30-34Z"/>
+          <circle cx="60" cy="290" r="11"/><circle cx="260" cy="290" r="11"/>
+        </g>
+        <!-- modak in left hand -->
+        <path d="M60 282c7 0 12 7 12 12H48c0-5 5-12 12-12Z" fill="#f7d67a"/>
+        <!-- lotus in right hand -->
+        <g fill="#ec7d94"><ellipse cx="260" cy="276" rx="5" ry="11"/><ellipse cx="252" cy="279" rx="5" ry="9" transform="rotate(-25 252 279)"/><ellipse cx="268" cy="279" rx="5" ry="9" transform="rotate(25 268 279)"/></g>
+
+        <!-- shoulders/neck -->
+        <path d="M132 200h56v34h-56z" fill="url(#skin)"/>
+
+        <!-- ears -->
+        <path d="M84 116c-28 4-38 34-30 62 8 26 30 40 50 32Z" fill="url(#skin)"/>
+        <path d="M236 116c28 4 38 34 30 62-8 26-30 40-50 32Z" fill="url(#skin)"/>
+        <path d="M92 130c-18 6-22 30-16 48 6 18 20 28 32 24Z" fill="#c2661a" opacity=".45"/>
+        <path d="M228 130c18 6 22 30 16 48-6 18-20 28-32 24Z" fill="#c2661a" opacity=".45"/>
+
+        <!-- head -->
+        <ellipse cx="160" cy="150" rx="76" ry="70" fill="url(#skin)"/>
+
+        <!-- eyes -->
+        <ellipse cx="132" cy="140" rx="10" ry="6" fill="#fff"/><circle cx="132" cy="140" r="3.4" fill="#3a2416"/>
+        <ellipse cx="188" cy="140" rx="10" ry="6" fill="#fff"/><circle cx="188" cy="140" r="3.4" fill="#3a2416"/>
+        <path d="M120 128q12-8 24-2M176 126q12-6 24 2" stroke="#8a4a12" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+        <!-- tilak -->
+        <path d="M160 100c5 0 8 14 8 22s-4 12-8 12-8-4-8-12 3-22 8-22Z" fill="#c9483f"/>
+        <circle cx="160" cy="121" r="4" fill="#d4a017"/>
+
+        <!-- trunk -->
+        <path d="M160 156c14 0 22 12 22 28 0 26-30 30-30 54 0 16 14 26 28 20"
+              stroke="url(#skin)" stroke-width="26" fill="none" stroke-linecap="round"/>
+        <path d="M160 156c14 0 22 12 22 28 0 26-30 30-30 54 0 16 14 26 28 20"
+              stroke="#c2661a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".35"/>
+
+        <!-- tusks -->
+        <path d="M126 178c-6 12-4 24 6 30 4-12 4-22 0-30Z" fill="#fff8e8"/>
+        <path d="M196 178c4 8 4 18 2 26-8-6-10-18-8-26Z" fill="#fff8e8" opacity=".55"/>
+
+        <!-- crown -->
+        <path d="M160 34l16 26h30l-14 24H128l-14-24h30Z" fill="url(#crownG)"/>
+        <path d="M104 84h112l-8 20H112Z" fill="url(#crownG)"/>
+        <circle cx="160" cy="30" r="7" fill="#f7d67a"/>
+        <circle cx="160" cy="94" r="5" fill="#c9483f"/>
+
+        <!-- mouse (vahana) -->
+        <g transform="translate(238,318)">
+          <ellipse cx="0" cy="0" rx="20" ry="13" fill="#8d7a6a"/>
+          <circle cx="17" cy="-6" r="9" fill="#8d7a6a"/>
+          <circle cx="13" cy="-14" r="5.5" fill="#a3907f"/>
+          <circle cx="21" cy="-8" r="1.6" fill="#2a1a12"/>
+          <path d="M-19 2c-12 2-16 10-12 16" stroke="#8d7a6a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">The Deity</span>
+      <h2>Lord of <span class="accent">Beginnings</span></h2>
+      <p>
+        Ganesha is worshipped across India, Nepal, Sri Lanka and much of Southeast Asia — by
+        Hindus, and in adapted forms within Buddhist and Jain traditions. No ritual, wedding,
+        journey or new venture begins without first honouring him.
+      </p>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="big">108</div><div class="lbl">Sacred names</div></div>
+      <div class="stat"><div class="big">32</div><div class="lbl">Classical forms</div></div>
+      <div class="stat"><div class="big">8</div><div class="lbl">Ashtavinayak shrines</div></div>
+      <div class="stat"><div class="big">10</div><div class="lbl">Days of Chaturthi</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider">❖</div></div>
+
+<!-- ============ SYMBOLISM ============ -->
+<section id="symbolism">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Iconography</span>
+      <h2>Every Feature is a <span class="accent">Teaching</span></h2>
+      <p>Ganesha's form is a diagram of wisdom — each element carries meaning meant to be read, not merely admired.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal">
+        <span class="ic">🐘</span>
+        <div class="sub">Shirsha</div>
+        <h3>The Elephant Head</h3>
+        <p>Wisdom, discernment and a mind vast enough to hold both the great and the small.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic">👂</span>
+        <div class="sub">Karna</div>
+        <h3>Large Ears</h3>
+        <p>Listen more than you speak. Sift what you hear as a winnow separates grain from chaff.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic">🦷</span>
+        <div class="sub">Ekadanta</div>
+        <h3>The Broken Tusk</h3>
+        <p>Snapped off to scribe the Mahabharata — sacrifice made willingly in service of knowledge.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic">🫙</span>
+        <div class="sub">Lambodara</div>
+        <h3>The Great Belly</h3>
+        <p>The capacity to digest all of life — its sweetness and its bitterness alike.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic">🐭</span>
+        <div class="sub">Mushika</div>
+        <h3>The Mouse Vahana</h3>
+        <p>Desire and restless ego — small, gnawing, everywhere — mastered and made a mount.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic">🍡</span>
+        <div class="sub">Modaka</div>
+        <h3>The Sweet Dumpling</h3>
+        <p>The reward of practice: a plain shell outside, unmatched sweetness within.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic">🪓</span>
+        <div class="sub">Parashu</div>
+        <h3>Axe &amp; Noose</h3>
+        <p>The axe severs attachment; the noose draws the seeker gently toward the path.</p>
+      </article>
+      <article class="card reveal">
+        <span class="ic">🪷</span>
+        <div class="sub">Abhaya</div>
+        <h3>The Open Palm</h3>
+        <p>The gesture of fearlessness — a blessing offered before it is ever asked for.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMS ============ -->
+<section id="forms">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Gallery</span>
+      <h2>Thirty-Two <span class="accent">Forms</span></h2>
+      <p>The Mudgala Purana describes many aspects of Ganapati. A few of the most venerated:</p>
+    </div>
+
+    <div class="gallery">
+      <div class="tile t1 reveal"><div class="num">01 · बाल</div><h3>Bala Ganapati</h3><p>The child — golden, holding banana, mango, sugarcane and jackfruit. Abundance of the earth.</p></div>
+      <div class="tile t2 reveal"><div class="num">02 · सिद्धि</div><h3>Siddhi Ganapati</h3><p>The accomplished one, honey-hued. Grants mastery, success and the fruit of long effort.</p></div>
+      <div class="tile t3 reveal"><div class="num">03 · हेरम्ब</div><h3>Heramba Ganapati</h3><p>Five-faced, white, riding a lion. Protector of the weak and the wrongly accused.</p></div>
+      <div class="tile t4 reveal"><div class="num">04 · वीर</div><h3>Vira Ganapati</h3><p>The valiant commander, arrayed with weapons. Courage against inner and outer foes.</p></div>
+      <div class="tile t5 reveal"><div class="num">05 · नृत्त</div><h3>Nritya Ganapati</h3><p>The dancer beneath the wish-fulfilling tree — joy expressed as pure movement.</p></div>
+      <div class="tile t6 reveal"><div class="num">06 · एकाक्षर</div><h3>Ekakshara Ganapati</h3><p>The single syllable *gaṃ* — the seed sound from which all invocation begins.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANTRA ============ -->
+<section>
+  <div class="wrap">
+    <div class="mantra reveal">
+      <p class="verse">
+        वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>
+        निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+      </p>
+      <p class="trans">
+        “O curved-trunked, mighty-bodied one, whose radiance equals ten million suns —
+        make my every endeavour free of obstacles, always.”
+      </p>
+      <div class="attrib">Ganesha Dhyana Shloka</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NAMES ============ -->
+<section id="names">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Ashtottara Shatanamavali</span>
+      <h2>By <span class="accent">Many Names</span></h2>
+      <p>A selection from the hundred and eight names, each naming a different quality of the same presence.</p>
+    </div>
+    <div class="names reveal">
+      <div class="chip">Vighnaharta <span>— remover of obstacles</span></div>
+      <div class="chip">Gajanana <span>— elephant-faced</span></div>
+      <div class="chip">Vinayaka <span>— supreme leader</span></div>
+      <div class="chip">Lambodara <span>— great-bellied</span></div>
+      <div class="chip">Ekadanta <span>— single-tusked</span></div>
+      <div class="chip">Sumukha <span>— auspicious-faced</span></div>
+      <div class="chip">Buddhipriya <span>— lover of intellect</span></div>
+      <div class="chip">Siddhivinayaka <span>— granter of success</span></div>
+      <div class="chip">Gauriputra <span>— son of Gauri</span></div>
+      <div class="chip">Dhumraketu <span>— smoke-bannered</span></div>
+      <div class="chip">Kapila <span>— tawny-hued</span></div>
+      <div class="chip">Vakratunda <span>— curved-trunked</span></div>
+      <div class="chip">Ganadhyaksha <span>— chief of the ganas</span></div>
+      <div class="chip">Mangalmurti <span>— embodiment of auspiciousness</span></div>
+      <div class="chip">Shurpakarna <span>— winnow-eared</span></div>
+      <div class="chip">Heramba <span>— protector of the weak</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FESTIVAL ============ -->
+<section id="festival">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Ganesh Chaturthi</span>
+      <h2>Ten Days of <span class="accent">Welcome</span></h2>
+      <p>Falling in Bhadrapada (August–September), the festival brings Ganesha home as a guest — and sends him back to the water with an invitation to return.</p>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="day">Day 1 · Sthapana</div>
+        <h3>The Arrival</h3>
+        <p>A clay murti is carried home in procession and installed. Pranapratishtha invites the divine to reside in it.</p>
+      </div>
+      <div class="tl-item">
+        <div class="day">Days 2–4 · Puja</div>
+        <h3>Offerings</h3>
+        <p>Twenty-one modaks, red hibiscus, and durva grass in bundles of twenty-one — offered morning and evening.</p>
+      </div>
+      <div class="tl-item">
+        <div class="day">Days 5–9 · Utsav</div>
+        <h3>The Gathering</h3>
+        <p>Aarti, drums, dance and communal pandals. Neighbourhoods become one household for the week.</p>
+      </div>
+      <div class="tl-item">
+        <div class="day">Day 10 · Visarjan</div>
+        <h3>The Farewell</h3>
+        <p>The murti dissolves into river or sea — a lesson in impermanence — sent off with <em>Ganpati Bappa Morya, pudhchya varshi lavkar ya.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big">ॐ गं गणपतये नमः</div>
+    <p>Om Gam Ganapataye Namaha · A tribute page</p>
+  </div>
+</footer>
+
+<script>
+  // theme toggle
+  const btn = document.getElementById('themeBtn');
+  const root = document.documentElement;
+  btn.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme')
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+  });
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 6) * 60 + 'ms';
+    io.observe(el);
+  });
+
+  // smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', ev => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { ev.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
